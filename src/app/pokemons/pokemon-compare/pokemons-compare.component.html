@@ -10,26 +10,46 @@
 
   <div class="selection-panel">
     <div class="selector">
-      <label>Pokémon 1</label>
-      <select [(ngModel)]="selectedId1" (change)="onPokemon1Change()" class="pokemon-select">
-        <option value="0">Choisir un Pokémon...</option>
+      <label for="select1">Pokémon 1</label>
+      <select 
+        id="select1"
+        name="pokemon1"
+        [(ngModel)]="selectedId1" 
+        (ngModelChange)="onPokemon1Change()" 
+        class="pokemon-select">
+        <option [ngValue]="0">Choisir un Pokémon...</option>
         @for (pokemon of allPokemons(); track pokemon.id) {
-          <option [value]="pokemon.id">{{ pokemon.name }}</option>
+          <option [ngValue]="pokemon.id">{{ pokemon.name }}</option>
         }
       </select>
+      <small style="color: #999;">Selected ID: {{ selectedId1 }} | Pokemon: {{ pokemon1()?.name || 'None' }}</small>
     </div>
 
     <div class="vs-badge">VS</div>
 
     <div class="selector">
-      <label>Pokémon 2</label>
-      <select [(ngModel)]="selectedId2" (change)="onPokemon2Change()" class="pokemon-select">
-        <option value="0">Choisir un Pokémon...</option>
+      <label for="select2">Pokémon 2</label>
+      <select 
+        id="select2"
+        name="pokemon2"
+        [(ngModel)]="selectedId2" 
+        (ngModelChange)="onPokemon2Change()" 
+        class="pokemon-select">
+        <option [ngValue]="0">Choisir un Pokémon...</option>
         @for (pokemon of allPokemons(); track pokemon.id) {
-          <option [value]="pokemon.id">{{ pokemon.name }}</option>
+          <option [ngValue]="pokemon.id">{{ pokemon.name }}</option>
         }
       </select>
+      <small style="color: #999;">Selected ID: {{ selectedId2 }} | Pokemon: {{ pokemon2()?.name || 'None' }}</small>
     </div>
+  </div>
+
+  <div style="padding: 10px; background: #f0f0f0; margin-bottom: 20px; border-radius: 8px;">
+    <strong>Debug Info:</strong><br>
+    Total Pokemons: {{ allPokemons().length }}<br>
+    Pokemon 1: {{ pokemon1() ? pokemon1()!.name : 'Not selected' }}<br>
+    Pokemon 2: {{ pokemon2() ? pokemon2()!.name : 'Not selected' }}<br>
+    Show comparison: {{ (pokemon1() && pokemon2()) ? 'YES' : 'NO' }}
   </div>
 
   @if (pokemon1() && pokemon2()) {

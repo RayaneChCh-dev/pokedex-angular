@@ -3,7 +3,7 @@ import { PokemonsComponentTs } from './pokemons/list-pokemons/pokemons.component
 import { DetailPokemonComponent } from './pokemons/detail-pokemon/detail-pokemon.component';
 import { EditPokemonComponent } from './pokemons/edit-pokemon/edit-pokemon.component';
 import { AddPokemonComponent } from './pokemons/add-pokemon/add-pokemon.component';
-import { PokemonCompareComponent } from './pokemons/pokemon-compare/pokemon-compare.component';
+import { PokemonCompareComponent } from './pokemons/pokemon-compare/pokemons-compare.component';
 import { LoginComponent } from './auth/login/login.component';
 import { NotFoundComponent } from './shared/components/not-found.component';
 import { authGuard } from './auth/auth.guard';
