@@ -1,0 +1,86 @@
+<div class="container">
+  <div class="header-section">
+    <h1 class="center">Pokédex</h1>
+    
+    <!-- Task 13: Rarity filter -->
+    <div class="filter-section">
+      <div class="search-wrapper">
+        <app-search-pokemon></app-search-pokemon>
+      </div>
+      
+      <div class="rarity-filter">
+        <label>Filtrer par rareté:</label>
+        <div class="rarity-buttons">
+          <button 
+            class="filter-btn" 
+            [class.active]="selectedRarity() === null"
+            (click)="filterByRarity(null)">
+            Tous
+          </button>
+          @for (star of [1, 2, 3, 4, 5]; track star) {
+            <button 
+              class="filter-btn"
+              [class.active]="selectedRarity() === star"
+              (click)="filterByRarity(star)">
+              {{ star | rarityStars }}
+            </button>
+          }
+        </div>
+      </div>
+    </div>
+
+    <!-- Add Pokemon Button -->
+    <div class="add-pokemon-section">
+      <button class="btn-add" (click)="goToAddPokemon()">
+        <i class="material-icons">add</i>
+        Ajouter un Pokémon
+      </button>
+    </div>
+  </div>
+
+  <!-- Task 10: Loading spinner -->
+  @if (isLoading()) {
+    <div class="spinner-container">
+      <div class="spinner"></div>
+      <p>Chargement des Pokémons...</p>
+    </div>
+  } @else {
+    <div class="row">
+      @for (pokemon of filteredPokemons(); track pokemon.id) {
+        <div class="col s6 m4">
+          <!-- Task 9: Rarity color directive -->
+          <div 
+            class="card hoverable" 
+            pkmnBorderCard
+            [pkmnRarityColor]="pokemon.rarity"
+            (click)="goToPokemon(pokemon)">
+            <div class="card-image">
+              <img [src]="pokemon.picture" [alt]="pokemon.name">
+              <!-- Task 4 & 13: Display rarity stars -->
+              <div class="rarity-badge">
+                {{ pokemon.rarity | rarityStars }}
+              </div>
+            </div>
+            <div class="card-content">
+              <p class="pokemon-name">{{ pokemon.name }}</p>
+              <p class="pokemon-date">
+                <small>{{ pokemon.created | date: "dd/MM/yyyy" }}</small>
+              </p>
+              <div class="pokemon-types">
+                @for (type of pokemon.types; track type) {
+                  <span [class]="type | pokemonTypeColor">{{ type }}</span>
+                }
+              </div>
+            </div>
+          </div>
+        </div>
+      }
+    </div>
+
+    @if (filteredPokemons().length === 0) {
+      <div class="no-pokemon">
+        <p>Aucun Pokémon trouvé avec cette rareté.</p>
+      </div>
+    }
+  }
+</div>

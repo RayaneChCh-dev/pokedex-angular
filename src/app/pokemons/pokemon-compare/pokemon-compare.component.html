@@ -1,0 +1,167 @@
+<div class="container">
+  <div class="header">
+    <button class="btn-back" (click)="goBack()">
+      <i class="material-icons">arrow_back</i>
+      Retour
+    </button>
+    <h1>Comparateur de Pokémons</h1>
+    <p class="subtitle">Comparez deux Pokémons côte à côte</p>
+  </div>
+
+  <div class="selection-panel">
+    <div class="selector">
+      <label>Pokémon 1</label>
+      <select [(ngModel)]="selectedId1" (change)="onPokemon1Change()" class="pokemon-select">
+        <option value="0">Choisir un Pokémon...</option>
+        @for (pokemon of allPokemons(); track pokemon.id) {
+          <option [value]="pokemon.id">{{ pokemon.name }}</option>
+        }
+      </select>
+    </div>
+
+    <div class="vs-badge">VS</div>
+
+    <div class="selector">
+      <label>Pokémon 2</label>
+      <select [(ngModel)]="selectedId2" (change)="onPokemon2Change()" class="pokemon-select">
+        <option value="0">Choisir un Pokémon...</option>
+        @for (pokemon of allPokemons(); track pokemon.id) {
+          <option [value]="pokemon.id">{{ pokemon.name }}</option>
+        }
+      </select>
+    </div>
+  </div>
+
+  @if (pokemon1() && pokemon2()) {
+    <div class="comparison-container">
+      <!-- Pokemon 1 -->
+      <div class="pokemon-card">
+        <div class="pokemon-header">
+          <h2>{{ pokemon1()!.name }}</h2>
+          <span class="rarity">{{ pokemon1()!.rarity | rarityStars }}</span>
+        </div>
+        <div class="pokemon-image">
+          <img [src]="pokemon1()!.picture" [alt]="pokemon1()!.name" />
+        </div>
+        <div class="pokemon-types">
+          @for (type of pokemon1()!.types; track type) {
+            <span [class]="type | pokemonTypeColor">{{ type }}</span>
+          }
+        </div>
+      </div>
+
+      <!-- Stats Comparison -->
+      <div class="stats-comparison">
+        <h3>Statistiques</h3>
+        
+        <div class="stat-row">
+          <div class="stat-label">Points de vie (HP)</div>
+          <div class="stat-value" [class.winner]="getWinner('hp') === 'left'">
+            {{ pokemon1()!.hp }}
+          </div>
+          <div class="stat-bar">
+            <div class="bar left" [style.width.%]="(pokemon1()!.hp / (pokemon1()!.hp + pokemon2()!.hp)) * 100"></div>
+            <div class="bar right" [style.width.%]="(pokemon2()!.hp / (pokemon1()!.hp + pokemon2()!.hp)) * 100"></div>
+          </div>
+          <div class="stat-value" [class.winner]="getWinner('hp') === 'right'">
+            {{ pokemon2()!.hp }}
+          </div>
+        </div>
+
+        <div class="stat-row">
+          <div class="stat-label">Points de dégâts (CP)</div>
+          <div class="stat-value" [class.winner]="getWinner('cp') === 'left'">
+            {{ pokemon1()!.cp }}
+          </div>
+          <div class="stat-bar">
+            <div class="bar left" [style.width.%]="(pokemon1()!.cp / (pokemon1()!.cp + pokemon2()!.cp)) * 100"></div>
+            <div class="bar right" [style.width.%]="(pokemon2()!.cp / (pokemon1()!.cp + pokemon2()!.cp)) * 100"></div>
+          </div>
+          <div class="stat-value" [class.winner]="getWinner('cp') === 'right'">
+            {{ pokemon2()!.cp }}
+          </div>
+        </div>
+
+        <div class="stat-row">
+          <div class="stat-label">Rareté</div>
+          <div class="stat-value" [class.winner]="getWinner('rarity') === 'left'">
+            {{ pokemon1()!.rarity }}
+          </div>
+          <div class="stat-bar">
+            <div class="bar left" [style.width.%]="(pokemon1()!.rarity / (pokemon1()!.rarity + pokemon2()!.rarity)) * 100"></div>
+            <div class="bar right" [style.width.%]="(pokemon2()!.rarity / (pokemon1()!.rarity + pokemon2()!.rarity)) * 100"></div>
+          </div>
+          <div class="stat-value" [class.winner]="getWinner('rarity') === 'right'">
+            {{ pokemon2()!.rarity }}
+          </div>
+        </div>
+
+        @if (getCommonTypes().length > 0) {
+          <div class="common-types">
+            <h4>Types communs</h4>
+            <div class="types-list">
+              @for (type of getCommonTypes(); track type) {
+                <span [class]="type | pokemonTypeColor">{{ type }}</span>
+              }
+            </div>
+          </div>
+        }
+
+        <div class="unique-types">
+          <div class="unique-left">
+            <h4>Types uniques</h4>
+            @if (getUniqueTypes(pokemon1()).length > 0) {
+              <div class="types-list">
+                @for (type of getUniqueTypes(pokemon1()); track type) {
+                  <span [class]="type | pokemonTypeColor">{{ type }}</span>
+                }
+              </div>
+            } @else {
+              <p class="no-unique">Aucun</p>
+            }
+          </div>
+          <div class="unique-right">
+            <h4>Types uniques</h4>
+            @if (getUniqueTypes(pokemon2()).length > 0) {
+              <div class="types-list">
+                @for (type of getUniqueTypes(pokemon2()); track type) {
+                  <span [class]="type | pokemonTypeColor">{{ type }}</span>
+                }
+              </div>
+            } @else {
+              <p class="no-unique">Aucun</p>
+            }
+          </div>
+        </div>
+      </div>
+
+      <!-- Pokemon 2 -->
+      <div class="pokemon-card">
+        <div class="pokemon-header">
+          <h2>{{ pokemon2()!.name }}</h2>
+          <span class="rarity">{{ pokemon2()!.rarity | rarityStars }}</span>
+        </div>
+        <div class="pokemon-image">
+          <img [src]="pokemon2()!.picture" [alt]="pokemon2()!.name" />
+        </div>
+        <div class="pokemon-types">
+          @for (type of pokemon2()!.types; track type) {
+            <span [class]="type | pokemonTypeColor">{{ type }}</span>
+          }
+        </div>
+      </div>
+    </div>
+
+    <div class="actions">
+      <button class="btn-clear" (click)="clearComparison()">
+        <i class="material-icons">refresh</i>
+        Nouvelle comparaison
+      </button>
+    </div>
+  } @else {
+    <div class="empty-state">
+      <i class="material-icons">compare_arrows</i>
+      <p>Sélectionnez deux Pokémons pour les comparer</p>
+    </div>
+  }
+</div>

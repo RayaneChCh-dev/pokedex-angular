@@ -1,0 +1,42 @@
+<div class="search-container">
+  <div class="search-box">
+    <i class="material-icons search-icon">search</i>
+    <input 
+      type="text"
+      placeholder="Rechercher un Pokémon..."
+      [(ngModel)]="searchTerm"
+      (input)="onSearch()"
+      class="search-input"
+    />
+    @if (searchTerm) {
+      <button class="clear-btn" (click)="clearSearch()">
+        <i class="material-icons">close</i>
+      </button>
+    }
+  </div>
+
+  @if (searchResults().length > 0) {
+    <div class="search-results">
+      @for (pokemon of searchResults(); track pokemon.id) {
+        <div class="result-item" (click)="goToPokemon(pokemon)">
+          <img [src]="pokemon.picture" [alt]="pokemon.name" class="result-image" />
+          <div class="result-info">
+            <span class="result-name">{{ pokemon.name }}</span>
+            <span class="result-rarity">{{ pokemon.rarity | rarityStars }}</span>
+          </div>
+          <div class="result-types">
+            @for (type of pokemon.types; track type) {
+              <span [class]="type | pokemonTypeColor">{{ type }}</span>
+            }
+          </div>
+        </div>
+      }
+    </div>
+  }
+
+  @if (searchTerm && searchResults().length === 0 && !isSearching) {
+    <div class="no-results">
+      <p>Aucun Pokémon trouvé</p>
+    </div>
+  }
+</div>

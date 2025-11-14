@@ -1,0 +1,189 @@
+<div class="form-container">
+  <h3 class="form-title">{{ isAddMode ? 'Ajouter un Pokémon' : 'Éditer ' + pokemon.name }}</h3>
+  
+  <form (ngSubmit)="onSubmit()" #pokemonForm="ngForm">
+    
+    <!-- Name field -->
+    <div class="form-group">
+      <label for="name">Nom</label>
+      <input 
+        type="text" 
+        id="name"
+        name="name"
+        [(ngModel)]="pokemon.name"
+        required
+        minlength="3"
+        maxlength="25"
+        #name="ngModel"
+        class="form-control"
+      />
+      @if (name.invalid && (name.dirty || name.touched)) {
+        <div class="error-message">
+          @if (name.errors?.['required']) {
+            <span>Le nom est requis.</span>
+          }
+          @if (name.errors?.['minlength']) {
+            <span>Le nom doit contenir au moins 3 caractères.</span>
+          }
+          @if (name.errors?.['maxlength']) {
+            <span>Le nom ne peut pas dépasser 25 caractères.</span>
+          }
+        </div>
+      }
+    </div>
+
+    <!-- HP field -->
+    <div class="form-group">
+      <label for="hp">Points de vie</label>
+      <input 
+        type="number" 
+        id="hp"
+        name="hp"
+        [(ngModel)]="pokemon.hp"
+        required
+        min="1"
+        max="999"
+        #hp="ngModel"
+        class="form-control"
+      />
+      @if (hp.invalid && (hp.dirty || hp.touched)) {
+        <div class="error-message">
+          @if (hp.errors?.['required']) {
+            <span>Les points de vie sont requis.</span>
+          }
+          @if (hp.errors?.['min']) {
+            <span>Les points de vie doivent être supérieurs à 0.</span>
+          }
+          @if (hp.errors?.['max']) {
+            <span>Les points de vie ne peuvent pas dépasser 999.</span>
+          }
+        </div>
+      }
+    </div>
+
+    <!-- CP field -->
+    <div class="form-group">
+      <label for="cp">Points de dégâts</label>
+      <input 
+        type="number" 
+        id="cp"
+        name="cp"
+        [(ngModel)]="pokemon.cp"
+        required
+        min="1"
+        max="99"
+        #cp="ngModel"
+        class="form-control"
+      />
+      @if (cp.invalid && (cp.dirty || cp.touched)) {
+        <div class="error-message">
+          @if (cp.errors?.['required']) {
+            <span>Les points de dégâts sont requis.</span>
+          }
+          @if (cp.errors?.['min']) {
+            <span>Les points de dégâts doivent être supérieurs à 0.</span>
+          }
+          @if (cp.errors?.['max']) {
+            <span>Les points de dégâts ne peuvent pas dépasser 99.</span>
+          }
+        </div>
+      }
+    </div>
+
+    <!-- Task 1: Picture field with URL input -->
+    <div class="form-group">
+      <label for="picture">Image URL</label>
+      <input 
+        type="url" 
+        id="picture"
+        name="picture"
+        [(ngModel)]="pokemon.picture"
+        required
+        pattern="https?://.+"
+        #picture="ngModel"
+        class="form-control"
+        placeholder="https://example.com/image.png"
+      />
+      @if (picture.invalid && (picture.dirty || picture.touched)) {
+        <div class="error-message">
+          @if (picture.errors?.['required']) {
+            <span>L'URL de l'image est requise.</span>
+          }
+          @if (picture.errors?.['pattern']) {
+            <span>L'URL doit commencer par http:// ou https://</span>
+          }
+        </div>
+      }
+      @if (pokemon.picture && picture.valid) {
+        <div class="image-preview">
+          <img [src]="pokemon.picture" [alt]="pokemon.name" />
+        </div>
+      }
+    </div>
+
+    <!-- Task 5 & 7: Rarity field -->
+    <div class="form-group">
+      <label for="rarity">Rareté</label>
+      <div class="rarity-selector">
+        @for (star of [1, 2, 3, 4, 5]; track star) {
+          <label class="rarity-option">
+            <input 
+              type="radio" 
+              name="rarity" 
+              [value]="star"
+              [(ngModel)]="pokemon.rarity"
+              required
+            />
+            <span class="rarity-label">{{ star | rarityStars }}</span>
+          </label>
+        }
+      </div>
+      <small class="rarity-hint">
+        Sélectionnez le niveau de rareté (1 = Commun, 5 = Légendaire)
+      </small>
+    </div>
+
+    <!-- Types field -->
+    <div class="form-group">
+      <label>Types</label>
+      <div class="types-grid">
+        @for (type of types; track type) {
+          <label class="type-checkbox">
+            <input 
+              type="checkbox"
+              [value]="type"
+              [checked]="hasType(type)"
+              (change)="onTypeChange(type, $event)"
+            />
+            <span [class]="type | pokemonTypeColor">{{ type }}</span>
+          </label>
+        }
+      </div>
+      @if (pokemon.types.length === 0) {
+        <div class="error-message">
+          <span>Sélectionnez au moins un type.</span>
+        </div>
+      }
+      @if (pokemon.types.length > 3) {
+        <div class="error-message">
+          <span>Vous ne pouvez pas sélectionner plus de 3 types.</span>
+        </div>
+      }
+    </div>
+
+    <!-- Action buttons -->
+    <div class="form-actions">
+      <button 
+        type="submit" 
+        class="btn-submit"
+        [disabled]="!pokemonForm.form.valid || pokemon.types.length === 0 || pokemon.types.length > 3">
+        <i class="material-icons">save</i>
+        {{ isAddMode ? 'Créer' : 'Sauvegarder' }}
+      </button>
+      <button type="button" class="btn-cancel" (click)="onCancel()">
+        <i class="material-icons">cancel</i>
+        Annuler
+      </button>
+    </div>
+  </form>
+</div>

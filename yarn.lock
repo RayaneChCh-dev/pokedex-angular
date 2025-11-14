@@ -167,6 +167,13 @@
     ora "8.2.0"
     rxjs "7.8.2"
 
+"@angular/animations@^20.3.11":
+  version "20.3.11"
+  resolved "https://registry.yarnpkg.com/@angular/animations/-/animations-20.3.11.tgz#de01b21b0625530b4c4c073bcf1416bdd712f72f"
+  integrity sha512-7ysqAUE3PRmrOC1JZYYzI6eabgzkWnUPTsohcliOh7gxJdIcA3h+oJS/GiBrzpzGIkIH806reJbP916jbCcWxQ==
+  dependencies:
+    tslib "^2.3.0"
+
 "@angular/build@^20.3.10":
   version "20.3.10"
   resolved "https://registry.yarnpkg.com/@angular/build/-/build-20.3.10.tgz#cbf6da726f92678000eff964224e4a2ce007f07e"
@@ -260,7 +267,7 @@
   dependencies:
     tslib "^2.3.0"
 
-"@angular/forms@^20.3.0":
+"@angular/forms@^20.3.11":
   version "20.3.11"
   resolved "https://registry.yarnpkg.com/@angular/forms/-/forms-20.3.11.tgz#4d60c81025523a488981525250eebcb3b1535d2f"
   integrity sha512-jXDvW6a9HUzmLmvgPE+hVoZzc6QJBtQ1kYNn/FZDhbtmjRThJtaMW9YfS0Vz/a9KT9cxBf+8O8Q+yspvgsh3fg==
@@ -1716,6 +1723,13 @@ algoliasearch@5.35.0:
     "@algolia/requester-browser-xhr" "5.35.0"
     "@algolia/requester-fetch" "5.35.0"
     "@algolia/requester-node-http" "5.35.0"
+
+angular-in-memory-web-api@^0.20.0:
+  version "0.20.0"
+  resolved "https://registry.yarnpkg.com/angular-in-memory-web-api/-/angular-in-memory-web-api-0.20.0.tgz#bbec177b1836a2728ddfac04e323330b1dae0ed0"
+  integrity sha512-piEcu1MvHOnPnESSFgzHEz9YUDxqQ1WbH8yp9f0sXr+//dTEEj/pY6YY7OthBSUP/DLTAEE4itE1SOYs0dOKMA==
+  dependencies:
+    tslib "^2.3.0"
 
 ansi-escapes@^7.0.0:
   version "7.2.0"
@@ -3212,6 +3226,11 @@ make-fetch-happen@^14.0.0, make-fetch-happen@^14.0.2, make-fetch-happen@^14.0.3:
     proc-log "^5.0.0"
     promise-retry "^2.0.1"
     ssri "^12.0.0"
+
+materialize-css@^1.0.0:
+  version "1.0.0"
+  resolved "https://registry.yarnpkg.com/materialize-css/-/materialize-css-1.0.0.tgz#8d5db1c4a81c6d65f3b2e2ca83a8e08daa24d1be"
+  integrity sha512-4/oecXl8y/1i8RDZvyvwAICyqwNoKU4or5uf8uoAd74k76KzZ0Llym4zhJ5lLNUskcqjO0AuMcvNyDkpz8Z6zw==
 
 math-intrinsics@^1.1.0:
   version "1.1.0"

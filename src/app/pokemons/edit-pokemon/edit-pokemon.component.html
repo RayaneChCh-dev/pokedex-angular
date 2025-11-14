@@ -1,0 +1,18 @@
+<div class="container">
+  @if (isLoading()) {
+    <div class="spinner-container">
+      <div class="spinner"></div>
+      <p>Chargement...</p>
+    </div>
+  } @else if (pokemon()) {
+    <app-form-pokemon [pokemon]="pokemon()!" [isAddMode]="false"></app-form-pokemon>
+  } @else {
+    <div class="error-card">
+      <h3>Pokémon non trouvé</h3>
+      <button class="btn-back" (click)="goBack()">
+        <i class="material-icons">arrow_back</i>
+        Retour à la liste
+      </button>
+    </div>
+  }
+</div>

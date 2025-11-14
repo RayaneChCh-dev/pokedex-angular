@@ -1,0 +1,205 @@
+.container {
+  padding: 20px;
+}
+
+.header-section {
+  margin-bottom: 30px;
+}
+
+.header-section h1 {
+  color: #26a69a;
+  margin-bottom: 20px;
+}
+
+.filter-section {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  margin-bottom: 20px;
+  background: white;
+  padding: 20px;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.search-wrapper {
+  width: 100%;
+}
+
+.rarity-filter {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.rarity-filter label {
+  font-weight: 500;
+  color: #424242;
+}
+
+.rarity-buttons {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.filter-btn {
+  padding: 8px 16px;
+  border: 2px solid #26a69a;
+  background: white;
+  color: #26a69a;
+  border-radius: 20px;
+  cursor: pointer;
+  transition: all 0.3s;
+  font-size: 14px;
+}
+
+.filter-btn:hover {
+  background: #e0f2f1;
+}
+
+.filter-btn.active {
+  background: #26a69a;
+  color: white;
+}
+
+.add-pokemon-section {
+  text-align: center;
+  margin: 20px 0;
+}
+
+.btn-add {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  border: none;
+  padding: 12px 24px;
+  border-radius: 25px;
+  cursor: pointer;
+  font-size: 16px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: transform 0.2s;
+  box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+}
+
+.btn-add:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 8px rgba(0,0,0,0.15);
+}
+
+.btn-add i {
+  font-size: 20px;
+}
+
+.card {
+  cursor: pointer;
+  margin: 10px 0;
+  border-radius: 8px;
+  position: relative;
+  overflow: hidden;
+}
+
+.card-image {
+  position: relative;
+  padding: 20px;
+  text-align: center;
+}
+
+.card-image img {
+  max-width: 100%;
+  height: 150px;
+  object-fit: contain;
+}
+
+.rarity-badge {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: rgba(255, 255, 255, 0.9);
+  padding: 5px 10px;
+  border-radius: 15px;
+  font-size: 16px;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+}
+
+.card-content {
+  padding: 15px;
+}
+
+.pokemon-name {
+  font-size: 18px;
+  font-weight: bold;
+  color: #424242;
+  margin: 0 0 5px 0;
+}
+
+.pokemon-date {
+  margin: 0 0 10px 0;
+  color: #9e9e9e;
+}
+
+.pokemon-types {
+  display: flex;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+
+.chip {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 16px;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+/* Task 10: Spinner styles */
+.spinner-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 20px;
+}
+
+.spinner {
+  border: 4px solid #f3f3f3;
+  border-top: 4px solid #26a69a;
+  border-radius: 50%;
+  width: 50px;
+  height: 50px;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.spinner-container p {
+  margin-top: 20px;
+  color: #666;
+  font-size: 16px;
+}
+
+.no-pokemon {
+  text-align: center;
+  padding: 40px;
+  color: #666;
+  font-size: 18px;
+}
+
+@media (max-width: 768px) {
+  .filter-section {
+    padding: 15px;
+  }
+
+  .rarity-buttons {
+    justify-content: center;
+  }
+  
+  .filter-btn {
+    font-size: 12px;
+    padding: 6px 12px;
+  }
+}
